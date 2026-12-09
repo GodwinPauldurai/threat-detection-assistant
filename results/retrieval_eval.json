@@ -1,0 +1,65 @@
+{
+  "group_sizes": {
+    "all": 20,
+    "prose": 17,
+    "raw_string": 3
+  },
+  "scores": {
+    "dense_only": {
+      "all": {
+        "hit@1": 0.95,
+        "hit@3": 1.0
+      },
+      "prose": {
+        "hit@1": 0.94,
+        "hit@3": 1.0
+      },
+      "raw_string": {
+        "hit@1": 1.0,
+        "hit@3": 1.0
+      }
+    },
+    "sparse_only": {
+      "all": {
+        "hit@1": 0.8,
+        "hit@3": 0.9
+      },
+      "prose": {
+        "hit@1": 0.82,
+        "hit@3": 0.94
+      },
+      "raw_string": {
+        "hit@1": 0.67,
+        "hit@3": 0.67
+      }
+    },
+    "hybrid_rrf": {
+      "all": {
+        "hit@1": 0.8,
+        "hit@3": 1.0
+      },
+      "prose": {
+        "hit@1": 0.82,
+        "hit@3": 1.0
+      },
+      "raw_string": {
+        "hit@1": 0.67,
+        "hit@3": 1.0
+      }
+    },
+    "production": {
+      "all": {
+        "hit@1": 0.95,
+        "hit@3": 1.0
+      },
+      "prose": {
+        "hit@1": 0.94,
+        "hit@3": 1.0
+      },
+      "raw_string": {
+        "hit@1": 1.0,
+        "hit@3": 1.0
+      }
+    }
+  }
+}

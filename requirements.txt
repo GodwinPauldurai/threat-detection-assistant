@@ -1,0 +1,13 @@
+# Model access goes through the Portkey AI gateway via the OpenAI-compatible SDK.
+openai>=1.40
+python-dotenv>=1.0
+
+# Retrieval.
+numpy>=1.26
+rank-bm25==0.2.2
+
+# Coverage judgement schema.
+pydantic>=2.6
+
+# Tests.
+pytest>=8.0

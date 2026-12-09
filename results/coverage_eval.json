@@ -1,0 +1,205 @@
+{
+  "accuracy": 0.95,
+  "rows": [
+    {
+      "query_id": "QRY-01",
+      "technique_id": "TQ-1001",
+      "control_id": null,
+      "expected": "not_covered",
+      "got": "not_covered",
+      "match": true,
+      "cited_detail": "",
+      "reasoning": "No control in the inventory addresses this technique."
+    },
+    {
+      "query_id": "QRY-02",
+      "technique_id": "TQ-1004",
+      "control_id": "CTL-02",
+      "expected": "covered",
+      "got": "covered",
+      "match": true,
+      "cited_detail": "Monitors HKLM Run key only. HKCU is not currently in scope.",
+      "reasoning": "The analyst query specifically asks about HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Run. The control explicitly monitors the HKLM Run key, which directly matches the queried location. The stated gap (HKCU not in scope) does not apply here since the queried behaviour targets HKLM, not HKCU. Therefore this specific behaviour is covered."
+    },
+    {
+      "query_id": "QRY-03",
+      "technique_id": "TQ-1013",
+      "control_id": "CTL-07",
+      "expected": "partial",
+      "got": "partial",
+      "match": true,
+      "cited_detail": "Query length and volume monitored. Entropy analysis is on the roadmap, not implemented.",
+      "reasoning": "The control monitors query length and volume, which could flag unusually long subdomains or high query rates associated with DNS tunnelling. However, the specific behaviour described \u2014 random-looking (high-entropy) subdomain labels sending small amounts of data \u2014 relies critically on entropy analysis to detect the randomness of subdomain labels. Since entropy analysis is explicitly stated as 'on the roadmap, not implemented', the control cannot detect the hallmark characteristic of random-looking labels. Small-volume exfiltration may also evade volume-based thresholds. Therefore, the control partially addresses DNS tunnelling (via length/volume metrics) but misses the core indicator of this specific behaviour (high-entropy subdomain labels with low data volume)."
+    },
+    {
+      "query_id": "QRY-04",
+      "technique_id": "TQ-1010",
+      "control_id": "CTL-04",
+      "expected": "partial",
+      "got": "not_covered",
+      "match": false,
+      "cited_detail": "NTLM specifically is logged but not alerted on.",
+      "reasoning": "The control detail explicitly states that NTLM authentication is logged but not alerted on. Per the key rule, capturing or logging telemetry without alerting does not constitute detection. Therefore, logon type 9 NTLM pass-the-hash behaviour is not detected by this control."
+    },
+    {
+      "query_id": "QRY-05",
+      "technique_id": "TQ-1011",
+      "control_id": "CTL-01",
+      "expected": "not_covered",
+      "got": "not_covered",
+      "match": true,
+      "cited_detail": "Process creation and command line captured on all Windows endpoints. Retention 90 days.",
+      "reasoning": "The control only captures and retains process creation and command-line telemetry. Capturing/logging telemetry is not detection. There is no alerting or detection logic described for archive/compression tool usage (e.g., zip, 7-zip, WinRAR invocations). The control merely records data in which such behaviour might appear, but does not alert on or detect it specifically."
+    },
+    {
+      "query_id": "QRY-06",
+      "technique_id": "TQ-1002",
+      "control_id": null,
+      "expected": "not_covered",
+      "got": "not_covered",
+      "match": true,
+      "cited_detail": "",
+      "reasoning": "No control in the inventory addresses this technique."
+    },
+    {
+      "query_id": "QRY-07",
+      "technique_id": "TQ-1016",
+      "control_id": null,
+      "expected": "not_covered",
+      "got": "not_covered",
+      "match": true,
+      "cited_detail": "",
+      "reasoning": "No control in the inventory addresses this technique."
+    },
+    {
+      "query_id": "QRY-08",
+      "technique_id": "TQ-1007",
+      "control_id": "CTL-01",
+      "expected": "not_covered",
+      "got": "not_covered",
+      "match": true,
+      "cited_detail": "Process creation and command line captured on all Windows endpoints. Retention 90 days.",
+      "reasoning": "The control only captures and retains process creation telemetry; it does not alert on or detect the specific behaviour of a trusted signed binary being used to proxy-execute another payload. Logging/retention is explicitly not detection per the key rule."
+    },
+    {
+      "query_id": "QRY-09",
+      "technique_id": "TQ-1007",
+      "control_id": "CTL-01",
+      "expected": "not_covered",
+      "got": "not_covered",
+      "match": true,
+      "cited_detail": "Process creation and command line captured on all Windows endpoints. Retention 90 days.",
+      "reasoning": "The control only captures and retains process creation telemetry; it does not alert on or detect any specific behaviour. There is no mention of alerting logic, detection rules, or anomaly detection for rundll32 spawning child processes or making outbound network connections. Capturing telemetry in which the behaviour would appear is explicitly not detection per the key rule."
+    },
+    {
+      "query_id": "QRY-10",
+      "technique_id": "TQ-1006",
+      "control_id": "CTL-01",
+      "expected": "not_covered",
+      "got": "not_covered",
+      "match": true,
+      "cited_detail": "Process creation and command line captured on all Windows endpoints. Retention 90 days.",
+      "reasoning": "The control only captures and retains process creation and command-line telemetry. Per the key rule, capturing or logging telemetry is not detection. The detail describes no alerting, no anomaly detection, and no specific logic to flag PowerShell encoded command usage (the -enc flag or base64-encoded payloads). It is purely a telemetry retention mechanism, not a detection control."
+    },
+    {
+      "query_id": "QRY-11",
+      "technique_id": "TQ-1015",
+      "control_id": "CTL-08",
+      "expected": "covered",
+      "got": "covered",
+      "match": true,
+      "cited_detail": "Tamper protection enabled and alerting. Covers agent stop and configuration change.",
+      "reasoning": "The control explicitly states it is deployed with alerting enabled and covers 'agent stop' \u2014 which directly matches the described behaviour of a security agent's service being stopped. This is an active alert capability, not merely telemetry capture, and there is no stated exclusion that would apply here."
+    },
+    {
+      "query_id": "QRY-12",
+      "technique_id": "TQ-1019",
+      "control_id": null,
+      "expected": "not_covered",
+      "got": "not_covered",
+      "match": true,
+      "cited_detail": "",
+      "reasoning": "No control in the inventory addresses this technique."
+    },
+    {
+      "query_id": "QRY-13",
+      "technique_id": "TQ-1003",
+      "control_id": "CTL-03",
+      "expected": "not_covered",
+      "got": "not_covered",
+      "match": true,
+      "cited_detail": "Baseline exists for servers. Workstation tasks are not baselined, so registrations there are not alerted.",
+      "reasoning": "The analyst query specifically describes a scheduled task registered on a user's laptop, which is a workstation. The control's detail explicitly states that workstation tasks are not baselined and therefore registrations there are not alerted. Only server-side task registrations are covered. Since the behaviour falls squarely within the stated exclusion (workstations), this control does not detect the specific behaviour described."
+    },
+    {
+      "query_id": "QRY-14",
+      "technique_id": "TQ-1012",
+      "control_id": "CTL-06",
+      "expected": "not_covered",
+      "got": "not_covered",
+      "match": true,
+      "cited_detail": "Baselines exist per host but not per destination service, so a shift between services is not visible.",
+      "reasoning": "The analyst query is specifically about data being uploaded to a file-sharing site that is NOT normally used \u2014 meaning the detection must identify an anomalous destination service. The control explicitly states that baselines exist per host but NOT per destination service, so a shift between services is not visible. This directly means the specific behaviour (upload to an unusual file-sharing site) would not be detected. The control cannot alert on this behaviour because it lacks the per-destination baselining required to flag it."
+    },
+    {
+      "query_id": "QRY-15",
+      "technique_id": "TQ-1014",
+      "control_id": "CTL-10",
+      "expected": "not_covered",
+      "got": "not_covered",
+      "match": true,
+      "cited_detail": "Instance metadata service access is not logged.",
+      "reasoning": "The control explicitly states that instance metadata service access is not logged. The analyst query is specifically about a process reading the instance metadata endpoint. Since metadata service access is not logged, the control cannot detect or alert on this behaviour. Even if the control were capable of detecting something, it explicitly excludes the exact activity in question."
+    },
+    {
+      "query_id": "QRY-16",
+      "technique_id": "TQ-1004",
+      "control_id": "CTL-02",
+      "expected": "not_covered",
+      "got": "not_covered",
+      "match": true,
+      "cited_detail": "Monitors HKLM Run key only. HKCU is not currently in scope.",
+      "reasoning": "The control explicitly excludes HKCU (the current user's hive) from its monitoring scope. The queried behaviour involves a write to an autorun value under HKCU, which falls directly into the stated exclusion. Therefore, the control does not detect this specific behaviour."
+    },
+    {
+      "query_id": "QRY-17",
+      "technique_id": "TQ-1020",
+      "control_id": null,
+      "expected": "not_covered",
+      "got": "not_covered",
+      "match": true,
+      "cited_detail": "",
+      "reasoning": "No control in the inventory addresses this technique."
+    },
+    {
+      "query_id": "QRY-18",
+      "technique_id": "TQ-1009",
+      "control_id": null,
+      "expected": "not_covered",
+      "got": "not_covered",
+      "match": true,
+      "cited_detail": "",
+      "reasoning": "No control in the inventory addresses this technique."
+    },
+    {
+      "query_id": "QRY-19",
+      "technique_id": "TQ-1019",
+      "control_id": null,
+      "expected": "not_covered",
+      "got": "not_covered",
+      "match": true,
+      "cited_detail": "",
+      "reasoning": "No control in the inventory addresses this technique."
+    },
+    {
+      "query_id": "QRY-20",
+      "technique_id": "TQ-1008",
+      "control_id": "CTL-05",
+      "expected": "not_covered",
+      "got": "not_covered",
+      "match": true,
+      "cited_detail": "Does not detect continuity gaps caused by agent stop.",
+      "reasoning": "The analyst query describes a scenario where logs stopped arriving for six hours with NO cleared-log event \u2014 meaning the absence is due to something like an agent stop or a silent gap, not an explicit log-clearing action. The control explicitly states it does not detect continuity gaps caused by agent stop. The control only alerts on log-cleared events, which is not what occurred here. Therefore, this specific behaviour is not covered."
+    }
+  ]
+}

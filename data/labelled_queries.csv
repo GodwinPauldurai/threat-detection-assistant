@@ -1,0 +1,21 @@
+query_id,analyst_query
+QRY-01,An attacker is reading memory from the process that caches logon secrets.
+QRY-02,HKLM\Software\Microsoft\Windows\CurrentVersion\Run
+QRY-03,Suspicious subdomains with random-looking labels sending small amounts of data out.
+QRY-04,logon type 9 NTLM
+QRY-05,Someone zipped up a load of documents before sending them somewhere.
+QRY-06,Adversary stole saved passwords out of the browser's profile folder on disk.
+QRY-07,Adversary pulled live session tokens out of the running browser's memory.
+QRY-08,A trusted Microsoft-signed executable was used to launch something else.
+QRY-09,rundll32 spawned a child process and then made an outbound connection
+QRY-10,powershell -enc SQBFAFgAIAAoAE4AZQB3AC0ATwBiAGoA
+QRY-11,The security agent's service was stopped shortly before other activity.
+QRY-12,Lots of service ticket requests using RC4.
+QRY-13,A task was registered to run at every logon on a user's laptop.
+QRY-14,Data was uploaded to a file-sharing site that we do not normally use.
+QRY-15,A process that is not a browser read the instance metadata endpoint.
+QRY-16,An autorun value was written under the current user's hive.
+QRY-17,What detects an adversary escaping a container onto the host?
+QRY-18,How do we detect remote execution over the admin share?
+QRY-19,An attacker cracked a service account password offline after requesting tickets.
+QRY-20,Logs stopped arriving from a host for six hours with no cleared-log event.
